@@ -1,5 +1,3 @@
-import React from 'react'
-
 function App() {
   return (
     <div style={{ padding: '20px', textAlign: 'center' }}>
@@ -9,5 +7,4 @@ function App() {
     </div>
   )
 }
-
 export default App
