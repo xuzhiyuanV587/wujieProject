@@ -1,5 +1,6 @@
 #!/bin/bash
-
+git pull
+pnpm install
 # 遍历当前目录下的所有子目录
 for dir in */; do
     # 检查是否为目录
