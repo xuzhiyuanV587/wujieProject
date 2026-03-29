@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import qiankun from 'vite-plugin-qiankun'
 
 export default defineConfig({
+  base:'/react-app',
   plugins: [
     qiankun('react-app', {
       useDevMode: true
