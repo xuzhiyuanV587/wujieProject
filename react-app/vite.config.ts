@@ -21,7 +21,6 @@ export default defineConfig({
       'Access-Control-Allow-Headers': '*'
     }
   },
-  base: '/',
   build: {
     target: 'esnext',
     minify: false,
