@@ -24,11 +24,6 @@ export default defineConfig({
   build: {
     target: 'esnext',
     minify: false,
-    cssCodeSplit: false,
-    rollupOptions: {
-      output: {
-        format: 'system'
-      }
-    }
+    cssCodeSplit: false
   }
 })
