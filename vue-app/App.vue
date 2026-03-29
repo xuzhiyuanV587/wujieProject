@@ -8,20 +8,13 @@
         <el-button type="primary" @click="handleOpenDialog(true)">打开弹窗-tobody</el-button>
         <el-button type="primary" @click="handleOpenDialog(false)">打开弹窗</el-button>
     </div>
-   
-    <el-dialog
-      title="弹窗标题"
-      v-model="dialogVisible"
-      width="30%"
-      :append-to-body="appendToBody"
-    >
-      <p>这是一个弹窗: {{ appendToBody }} 插入body</p>
-    </el-dialog>
+    <Dialog  v-model="dialogVisible" :appendToBody="appendToBody"/>
+    
   </div>
 </template>
 
 <script setup>
-import { fa } from 'element-plus/es/locale/index.mjs'
+import Dialog from './components/dialog.vue'
 import { ref, computed } from 'vue'
 
 const message = ref('我是 Vue 子应用')
@@ -65,7 +58,6 @@ window.$wujie?.bus.$on('changeBus', (data) => {
 <style scoped>
 .vue-app {
   padding: 20px;
-  text-align: center;
 }
 
 h1 {
