@@ -7,8 +7,11 @@ for dir in */; do
     if [ -d "$dir" ]; then
         # 获取目录名（去掉末尾的斜杠）
         dirname=$(basename "$dir")
-        # 打包目录下的所有文件
-        pnpm build
-        echo "已打包: ${dirname}.tar.gz"
+        # 进入子目录并执行构建操作
+        (
+            cd "$dir" || exit
+            pnpm build
+            echo "已构建: $dirname"
+        )
     fi
 done
