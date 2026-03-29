@@ -1,0 +1,23 @@
+{
+  "name": "main-app",
+  "version": "1.0.0",
+  "description": "``` main-app/ ├── index.html    # 主应用入口页面 └── main.js       # qiankun 配置文件 ```",
+  "main": "main.js",
+  "scripts": {
+    "dev": "webpack serve --config webpack.config.js",
+    "build": "webpack --config webpack.config.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "html-webpack-plugin": "^5.6.6",
+    "webpack": "^5.105.4",
+    "webpack-cli": "^7.0.2",
+    "webpack-dev-server": "^5.2.3"
+  },
+  "dependencies": {
+    "qiankun": "^2.10.16"
+  }
+}
