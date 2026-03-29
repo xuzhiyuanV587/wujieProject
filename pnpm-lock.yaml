@@ -83,6 +83,9 @@ importers:
       vite:
         specifier: ^8.0.1
         version: 8.0.3(@emnapi/core@1.9.1)(@emnapi/runtime@1.9.1)(@types/node@25.5.0)(terser@5.46.1)
+      wujie:
+        specifier: ^1.0.29
+        version: 1.0.29
 
 packages:
 
