@@ -1,0 +1,5 @@
+packages:
+# 指定微应用项目
+  - 'wujie-main'
+  - './**'
+ 
