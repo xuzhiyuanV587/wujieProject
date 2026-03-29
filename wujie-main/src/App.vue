@@ -5,19 +5,34 @@ import WujieVue from 'wujie-vue3'
 
 const { setupApp, preloadApp, destroyApp } = WujieVue
 
+// 判断环境
+const isProduction = import.meta.env.PROD
+
+// 微应用URL配置
+const getMicroAppUrl = (appName) => {
+  return isProduction ? `/${appName}` : {
+    'vue-app': 'http://localhost:5002/',
+    'react-app': 'http://localhost:7001/'
+  }[appName]
+}
+
 // 微应用配置
 const microApps = [
   {
     name: 'vue-app',
-    url: 'http://localhost:5002/',
+    url: getMicroAppUrl('vue-app'),
     exec: true
   },
   {
     name: 'react-app',
-    url: 'http://localhost:7001/',
+    url: getMicroAppUrl('react-app'),
     exec: true
   }
 ]
+
+// 微应用URL
+const vueAppUrl = getMicroAppUrl('vue-app')
+const reactAppUrl = getMicroAppUrl('react-app')
 
 const count = ref(0)
 const name = ref('')
@@ -60,7 +75,7 @@ onMounted(() => {
           name: name.value
         }"
         :sync="true"
-        url="http://localhost:5002/"
+        :url="vueAppUrl"
         :height="'400px'"
         :width="'100%'"
       />
@@ -70,7 +85,7 @@ onMounted(() => {
       <WujieVue
        class="wujie-vue-class"
         name="react-app"
-        url="http://localhost:7001/"
+        :url="reactAppUrl"
         :height="'400px'"
         :width="'100%'"
       />
